@@ -1,0 +1,555 @@
+/* Cores vindas do café: a etiqueta tem a cor do fruto maduro de cada variedade. */
+:root {
+  --leaf: #14281f;
+  --leaf-soft: #4b5f54;
+  --paper: #f4f8f3;
+  --field: #ffffff;
+  --line: #a9baae;
+  --error: #a3172a;
+  --catuai: #f5c21b;
+  --bourbon: #a61e2b;
+  --gesha: #9cc7ac;
+
+  --display: 'Big Shoulders Stencil Variable', 'Arial Narrow', sans-serif;
+  --text: 'Instrument Sans Variable', system-ui, sans-serif;
+  --radius: 6px;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--leaf);
+  font: 400 1rem/1.5 var(--text);
+}
+
+h1,
+h2,
+p,
+dl,
+dd {
+  margin: 0;
+}
+
+fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* Página ------------------------------------------------------------- */
+
+.checkout {
+  width: 100%;
+  max-width: 44rem;
+  margin: 0 auto;
+  padding: 2rem 1.25rem 3rem;
+}
+
+@media (min-width: 60rem) {
+  .page {
+    display: grid;
+    grid-template-columns: minmax(24rem, 5fr) 7fr;
+  }
+
+  .label {
+    position: sticky;
+    top: 0;
+    height: 100vh;
+    height: 100dvh;
+    overflow-y: auto;
+  }
+
+  .checkout {
+    padding: 3rem;
+  }
+}
+
+/* Etiqueta da saca --------------------------------------------------- */
+
+.label {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+  padding: 1.25rem;
+  transition: background-color 300ms ease;
+}
+
+.label-catuai {
+  background: var(--catuai);
+}
+
+.label-bourbon {
+  background: var(--bourbon);
+  color: #fff;
+}
+
+.label-gesha {
+  background: var(--gesha);
+}
+
+.label-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  font: 800 1.75rem/1 var(--display);
+  text-transform: uppercase;
+}
+
+.label-top h1 {
+  font: inherit;
+}
+
+.label-lot {
+  position: relative;
+  margin-block: auto;
+  container-type: inline-size;
+}
+
+/* Tamanho relativo à etiqueta (cqi): o maior nome, "VERMELHO", sempre cabe. */
+.label-lot h2 {
+  font: 900 min(22cqi, 12rem) / 0.86 var(--display);
+  text-transform: uppercase;
+  text-wrap: balance;
+}
+
+.label-lot p {
+  margin-top: 0.75rem;
+  font-size: 1.125rem;
+}
+
+.label-origin {
+  display: grid;
+  gap: 0.35rem;
+}
+
+.label-origin div {
+  display: grid;
+  grid-template-columns: 5.5rem 1fr;
+}
+
+.label-origin dd {
+  font-weight: 600;
+}
+
+.label-order {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: end;
+  gap: 0.5rem 1rem;
+  padding-top: 1rem;
+  border-top: 3px solid currentColor;
+}
+
+.label-order p:first-child {
+  flex: 1 1 11rem;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.label-total {
+  font: 800 2.75rem/1 var(--display);
+  white-space: nowrap;
+}
+
+@media (min-width: 60rem) {
+  .label {
+    padding: 2.5rem;
+  }
+}
+
+/* O carimbo é o único momento de destaque da página. */
+.stamp {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  padding: 0.1em 0.35em;
+  border: 0.09em solid var(--leaf);
+  border-radius: var(--radius);
+  background: var(--paper);
+  color: var(--leaf);
+  font: 900 min(17cqi, 8rem) / 1 var(--display);
+  text-transform: uppercase;
+  white-space: nowrap;
+  transform: translate(-50%, -50%) rotate(-8deg);
+  animation: stamp 260ms cubic-bezier(0.2, 0.9, 0.3, 1.2);
+}
+
+@keyframes stamp {
+  from {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-2deg) scale(1.6);
+  }
+}
+
+/* Seções e campos ---------------------------------------------------- */
+
+.section {
+  margin-bottom: 2.5rem;
+}
+
+.section-title {
+  margin-bottom: 1rem;
+  padding: 0;
+  font: 800 2rem/1 var(--display);
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+/* A legenda de um fieldset em grid ocupa a linha inteira. */
+.grid > .full,
+.grid > legend {
+  grid-column: 1 / -1;
+}
+
+.card-row {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1rem;
+  align-items: start;
+}
+
+@media (max-width: 26rem) {
+  .grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .card-row {
+    gap: 0.625rem;
+  }
+}
+
+.field label {
+  display: block;
+  margin-bottom: 0.35rem;
+  font-weight: 600;
+}
+
+.field input,
+.field select {
+  width: 100%;
+  min-height: 3rem;
+  padding: 0.6rem 0.75rem;
+  border: 1.5px solid var(--leaf-soft);
+  border-radius: var(--radius);
+  background: var(--field);
+}
+
+.field [aria-invalid='true'] {
+  border-color: var(--error);
+  box-shadow: inset 0 0 0 1px var(--error);
+}
+
+.field-error,
+.field-hint {
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
+  line-height: 1.35;
+}
+
+.field-error {
+  color: var(--error);
+  font-weight: 600;
+}
+
+.field-hint,
+.fine-print {
+  color: var(--leaf-soft);
+}
+
+.fine-print {
+  margin-top: 1rem;
+  font-size: 0.9rem;
+}
+
+/* Escolhas ----------------------------------------------------------- */
+
+.choices {
+  margin-bottom: 1.25rem;
+}
+
+.choices legend {
+  margin-bottom: 0.35rem;
+  padding: 0;
+  font-weight: 600;
+}
+
+.choices-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.choice {
+  position: relative;
+  cursor: pointer;
+}
+
+.choice input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: inherit;
+}
+
+.choice span {
+  display: block;
+  padding: 0.65rem 0.9rem;
+  border: 1.5px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--field);
+}
+
+.choice:hover span {
+  border-color: var(--leaf);
+}
+
+.choice input:checked + span {
+  border-color: var(--leaf);
+  background: var(--leaf);
+  color: #fff;
+}
+
+.choice input:focus-visible + span {
+  outline: 3px solid var(--leaf);
+  outline-offset: 2px;
+}
+
+.choices-lots .choices-list {
+  flex-direction: column;
+}
+
+.choices-lots .choice span {
+  display: grid;
+  grid-template-columns: 1.5rem 1fr;
+  column-gap: 0.75rem;
+  align-items: center;
+}
+
+.choices-lots small {
+  grid-column: 2;
+}
+
+.swatch {
+  width: 1.25rem;
+  height: 1.25rem;
+  border: 2px solid #fff;
+  border-radius: 50%;
+}
+
+.swatch-catuai {
+  background: var(--catuai);
+}
+
+.swatch-bourbon {
+  background: var(--bourbon);
+}
+
+.swatch-gesha {
+  background: var(--gesha);
+}
+
+.quantity {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.quantity > span {
+  font-weight: 600;
+}
+
+.quantity button {
+  width: 2.75rem;
+  height: 2.75rem;
+  border: 1.5px solid var(--leaf);
+  border-radius: var(--radius);
+  background: var(--field);
+  font-size: 1.25rem;
+  cursor: pointer;
+}
+
+.quantity output {
+  min-width: 1.5rem;
+  text-align: center;
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+}
+
+.quantity small {
+  color: var(--leaf-soft);
+}
+
+/* Avisos e ações ----------------------------------------------------- */
+
+.demo,
+.note {
+  margin-bottom: 1.25rem;
+  padding: 1rem;
+  border: 2px dashed var(--leaf);
+  border-radius: var(--radius);
+}
+
+.demo .field {
+  margin-top: 0.75rem;
+}
+
+.alert {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 1rem;
+  padding: 0.85rem 1rem;
+  border-radius: var(--radius);
+  background: #fbe4e4;
+  color: var(--error);
+  font-weight: 600;
+}
+
+.actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.button-primary,
+.button-secondary {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.75rem 1.5rem;
+  border: 1.5px solid var(--leaf);
+  border-radius: var(--radius);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.button-primary {
+  background: var(--leaf);
+  color: #fff;
+}
+
+.button-primary:hover:not(:disabled) {
+  background: #24463a;
+}
+
+.actions .button-primary {
+  flex: 1 1 16rem;
+}
+
+@media (max-width: 30rem) {
+  .actions .button-secondary {
+    flex: 1 1 100%;
+  }
+}
+
+.button-secondary {
+  background: transparent;
+  color: var(--leaf);
+}
+
+.button-secondary:hover {
+  background: #e2ebe2;
+}
+
+button:disabled {
+  opacity: 0.65;
+  cursor: not-allowed;
+}
+
+.processing-note {
+  min-height: 1.5rem;
+  margin-top: 0.75rem;
+}
+
+.spinner {
+  width: 1.1rem;
+  height: 1.1rem;
+  border: 2.5px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 800ms linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.result {
+  padding-block: 2rem;
+}
+
+.result h2 {
+  font: 800 clamp(2.5rem, 9vw, 4rem) / 0.95 var(--display);
+}
+
+.result h2:focus {
+  outline: none;
+}
+
+.result p {
+  max-width: 34rem;
+  margin-block: 1rem;
+  font-size: 1.125rem;
+}
+
+.result .fine-print {
+  font-size: 0.9rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .label {
+    transition: none;
+  }
+
+  .stamp {
+    animation: none;
+  }
+
+  .spinner {
+    animation-duration: 3s;
+  }
+}
