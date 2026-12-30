@@ -140,7 +140,7 @@ Para testar à mão no modo demonstração, use CPF `110.323.418-82` e cartão `
 - **Etapas:** leitura da documentação das gateways e do SDK, arquitetura, identidade visual, código, testes e este README.
 - **Trechos com auxílio de IA:** o código foi gerado com a ferramenta a partir do enunciado. A ideia da loja e a gateway foram escolhidas entre opções apresentadas por ela.
 - **Validação:** testes automatizados, verificação de tipos, lint, build e uso da aplicação em um navegador, nos tamanhos de celular e desktop, também conduzidos com a ferramenta.
-- **Revisão pessoal:** _a preencher por quem entrega: o que você revisou, alterou e testou._
+- **Revisão pessoal:** escolhi a ideia da loja e a gateway entre as opções levantadas com a IA. Testei manualmente a escolha do produto, as validações do formulário, o preenchimento do endereço pelo CEP e os quatro resultados do modo demonstração, no computador e no celular. Li o código do fluxo de pagamento (`useCheckout.ts`, `pagsmileGateway.ts` e `CardFields.tsx`) para entender os estados da tela, o tratamento da falta de resposta e o cuidado com os dados do cartão. Não testei um pagamento real no sandbox, por não ter uma conta de testes.
 
 ## Itens do enunciado que não se aplicam
 
