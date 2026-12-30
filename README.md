@@ -2,6 +2,8 @@
 
 Loja fictícia de cafés de microlote, com checkout de cartão integrado ao **SDK JavaScript da Pagsmile** em ambiente de testes. Projeto feito para o desafio técnico de Desenvolvedor Front-end Júnior.
 
+**Acesse a loja:** https://talh-o-caf-2.vercel.app/ (modo demonstração, sem pagamentos reais)
+
 A pessoa escolhe o lote, o peso, a moagem e a quantidade, informa seus dados e paga. A etiqueta da saca, com a cor do fruto de cada variedade, resume o pedido ao vivo e recebe um carimbo com o resultado.
 
 ## Como executar
@@ -148,4 +150,4 @@ O enunciado cita Swagger UI, banco de dados e API hospedada na seção de entreg
 
 ## Publicação
 
-`npm run build` gera arquivos estáticos em `dist/`, que funcionam em qualquer hospedagem estática, inclusive em subdiretórios como os do GitHub Pages.
+A loja está publicada na Vercel, no modo demonstração. `npm run build` gera arquivos estáticos em `dist/`, que funcionam em qualquer hospedagem estática, inclusive em subdiretórios como os do GitHub Pages.
